@@ -36,9 +36,8 @@ lazyload_cache_labels(
 
 \item{labels}{a character vector of the chunk labels to load.}
 
-\item{filter}{an optional function passed to \code{\link[base:lazyload]{lazyLoad}}.
-when called on a character vector of object names returns a logical vector:
-only objects for which this is true will be loaded.}
+\item{filter}{an optional function which, when called on a character vector
+of object names, returns a logical vector selecting the objects to load.}
 }
 \description{
 Lazyload Cached label(s) or a whole directory.
@@ -56,6 +55,8 @@ quickly (lazy)load the chunks into an active R session.
 Use \code{lazyload_cache_dir} to load a whole directory of cached objects.
 
 Use \code{lazyload_cache_labels} to load an explicit set of cached chunks.
+Both the older \code{.rdx}/\code{.rdb} and newer numbered \code{.rds}
+cache formats are supported.
 }
 \examples{
 # this example is based on \url{https://stackoverflow.com/a/41439691/1104685}

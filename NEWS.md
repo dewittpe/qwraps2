@@ -1,3 +1,9 @@
+# qwraps2 0.6.3.9000
+
+## Bug Fixes
+* Load newer knitr numbered `.rds` chunk caches with `lazyload_cache_dir()`
+  and `lazyload_cache_labels()`, while retaining `.rdx`/`.rdb` support (#119).
+
 # qwraps2 0.6.3
 
 ## Bug Fixes

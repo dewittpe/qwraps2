@@ -14,6 +14,8 @@
 #' Use \code{lazyload_cache_dir} to load a whole directory of cached objects.
 #'
 #' Use \code{lazyload_cache_labels} to load an explicit set of cached chunks.
+#' Both the older \code{.rdx}/\code{.rdb} and newer numbered \code{.rds}
+#' cache formats are supported.
 #'
 #' @param path the path to the cache directory.
 #' @param envir the environment to load the objects into
@@ -113,14 +115,13 @@
 #' @export
 #' @rdname lazyload_cache
 lazyload_cache_dir <- function(path = "./cache", envir = parent.frame(), ask = FALSE, verbose = TRUE, ...) {
-  files <- do.call(list.files, list(path = path, pattern = "\\.rdx$", full.names = TRUE, ...))
-  files <- gsub("\\.rdx", "", files)
+  files <- do.call(list.files, list(path = path, pattern = "(\\.rdx|\\.0\\.rds)$", full.names = TRUE, ...))
 
   load_these <- rep(TRUE, length(files))
 
   if (ask) {
     for (i in seq_along(files)) {
-      answer <- readline(prompt = paste("load database:", gsub("_[0-9a-f]{32}", "", files[i]), "(y/n)"))
+      answer <- readline(prompt = paste("load database:", cache_filebase(files[i]), "(y/n)"))
       load_these[i] <- answer %in% c("Yes", "yes", "Y", "y")
     }
   }
@@ -128,12 +129,12 @@ lazyload_cache_dir <- function(path = "./cache", envir = parent.frame(), ask = F
   files <- files[load_these]
 
   if (!verbose) {
-    sapply(files, lazyLoad, envir = envir)
+    lapply(files, load_cache_file, envir = envir)
   } else {
-    sapply(files,
+    lapply(files,
            function(x, envir) {
-             message(paste("Lazyloading:", gsub("_[0-9a-f]{32}", "", x)))
-             lazyLoad(x, envir = envir) },
+             message(paste("Lazyloading:", cache_filebase(x)))
+             load_cache_file(x, envir = envir) },
            envir = envir)
   }
 
@@ -141,35 +142,91 @@ lazyload_cache_dir <- function(path = "./cache", envir = parent.frame(), ask = F
 }
 
 #' @param labels a character vector of the chunk labels to load.
-#' @param filter an optional function passed to \code{\link[base:lazyload]{lazyLoad}}.
-#' when called on a character vector of object names returns a logical vector:
-#' only objects for which this is true will be loaded.
+#' @param filter an optional function which, when called on a character vector
+#' of object names, returns a logical vector selecting the objects to load.
 #' @export
 #' @rdname lazyload_cache
 lazyload_cache_labels <- function(labels, path = "./cache/", envir = parent.frame(), verbose = TRUE, filter, ...) {
-  files <- do.call(list.files, list(path = path, pattern = paste0("^(", paste(labels, collapse = "|"), ")_[0-9a-f]{32}\\.rdx$"), full.names = TRUE, ...))
-  files <- gsub("\\.rdx$", "", files)
+  available <- do.call(list.files, list(path = path, pattern = "_[0-9a-f]{32}(\\.rdx|\\.0\\.rds)$", full.names = TRUE, ...))
+  available_labels <- sub("_[0-9a-f]{32}(\\.rdx|\\.0\\.rds)$", "", basename(available))
+  files <- available[available_labels %in% labels]
 
-  lfound <- sapply(lapply(labels, grepl, x = files), any)
+  lfound <- labels %in% available_labels
 
   if (!all(lfound)) {
-    files <- do.call(list.files, list(path = path, pattern = "_[0-9a-f]{32}\\.rdx$", full.names = FALSE, ...))
-    files <- gsub("_[0-9a-f]{32}\\.rdx$", "", files)
     message(paste0("label(s)\n", paste(paste0("  ", labels[!lfound]), collapse = "\n"), "\nnot found in path '", path, "\n\n",
-                   "Available labels:\n", paste(paste0("  ", files), collapse = "\n")))
+                   "Available labels:\n", paste(paste0("  ", unique(available_labels)), collapse = "\n")))
     warning("Nothing loaded", call. = FALSE)
   } else {
 
     if (!verbose) {
-      sapply(files, lazyLoad, envir = envir, filter = filter)
+      lapply(files, load_cache_file, envir = envir, filter = filter)
     } else {
-      sapply(files,
+      lapply(files,
              function(x, envir, filter) {
-               message(paste("Lazyloading", x))
-               lazyLoad(x, envir = envir, filter = filter) },
+               message(paste("Lazyloading", cache_filebase(x)))
+               load_cache_file(x, envir = envir, filter = filter) },
              envir = envir,
              filter = filter)
     }
   }
   invisible()
+}
+
+#' Display Name for a Chunk Cache
+#'
+#' Remove the chunk hash and cache index extension from a cache file path for
+#' messages and interactive prompts. The resulting path is for display only;
+#' the two cache formats require different paths when loading.
+#'
+#' @param file path to a \code{.rdx} or \code{.0.rds} cache index file.
+#' @return A character string containing the path through the chunk label.
+#' @keywords internal
+cache_filebase <- function(file) {
+  sub("_[0-9a-f]{32}(\\.rdx|\\.0\\.rds)$", "", file)
+}
+
+#' Load One Chunk Cache
+#'
+#' Dispatch to base R's \code{lazyLoad()} for a legacy \code{.rdx}/\code{.rdb}
+#' cache or \code{xfun::lazy_load()} for a numbered \code{.rds} cache. An
+#' optional filter selects object names without forcing the selected objects
+#' when using the newer format.
+#'
+#' @param file path to a \code{.rdx} or \code{.0.rds} cache index file.
+#' @param envir environment to receive cached objects.
+#' @param filter optional function returning a logical vector for a vector of
+#' object names. A missing argument loads all objects.
+#' @return The return value is unspecified; this function is called to
+#' populate \code{envir}.
+#' @keywords internal
+load_cache_file <- function(file, envir, filter) {
+  if (grepl("\\.0\\.rds$", file)) {
+    # xfun appends "0.rds" to this prefix to find the index.
+    filebase <- sub("0\\.rds$", "", file)
+    if (missing(filter)) {
+      xfun::lazy_load(filebase, envir = envir)
+    } else {
+      # Load promises into a temporary environment, then copy only bindings
+      # selected by filter. Do not force the cached objects during filtering.
+      cache <- new.env(parent = emptyenv())
+      names <- xfun::lazy_load(filebase, envir = cache)
+      for (name in names[filter(names)]) {
+        local({
+          # Give each delayed binding its own name before the loop advances.
+          object <- name
+          delayedAssign(object, get(object, envir = cache, inherits = FALSE),
+                        assign.env = envir)
+        })
+      }
+    }
+  } else {
+    # base::lazyLoad() expects the shared prefix of the .rdx and .rdb files.
+    filebase <- sub("\\.rdx$", "", file)
+    if (missing(filter)) {
+      lazyLoad(filebase, envir = envir)
+    } else {
+      lazyLoad(filebase, envir = envir, filter = filter)
+    }
+  }
 }
