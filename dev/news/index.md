@@ -4,6 +4,10 @@
 
 ### Bug Fixes
 
+- Preserve LaTeX escapes such as `\\%` in
+  [`summary_table()`](http://www.peteredewitt.com/qwraps2/dev/reference/summary_table.md)
+  row labels by avoiding reparsing of the summary definitions
+  ([\#113](https://github.com/dewittpe/qwraps2/issues/113)).
 - Load newer knitr numbered `.rds` chunk caches with
   [`lazyload_cache_dir()`](http://www.peteredewitt.com/qwraps2/dev/reference/lazyload_cache.md)
   and
