@@ -58,6 +58,8 @@ $(PKG_NAME)_$(PKG_VERSION).tar.gz: .install_dev_deps.Rout .document.Rout $(VIGNE
 
 .document.Rout: $(SRC) $(RFILES) $(DATATARGETS) $(EXAMPLES) $(PKG_ROOT)/DESCRIPTION
 	$(RSCRIPT) --quiet -e "options(warn = 2)" \
+	  -e "if (!requireNamespace('devtools', quietly=TRUE)) \
+	       install.packages('devtools', repos='$(CRAN)')" \
 		-e "devtools::document('$(PKG_ROOT)')"
 	@touch $@
 
@@ -115,8 +117,8 @@ uninstall :
 
 site: $(PKG_NAME)_$(PKG_VERSION).tar.gz
 	$(R) --quiet \
-	  -e "if (!requireNamespace('covr', quietly=TRUE)) \
-	       install.packages('covr', repos='$(CRAN)')" \
+	  -e "if (!requireNamespace('pkgdown', quietly=TRUE)) \
+	       install.packages('pkgdown', repos='$(CRAN)')" \
 		-e "pkgdown::build_site()"
 
 clean:
