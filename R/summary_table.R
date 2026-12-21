@@ -251,7 +251,13 @@ summary_table.grouped_df <- function(x, summaries = qsummary(x), by = NULL, qabl
 summary_table.data.frame <- function(x, summaries = qsummary(x), by = NULL, qable_args = list(), ...) {
 
   if (!missing(summaries)) {
-    if ( any(grepl("\\.data\\$", parse(text = summaries))) ) {
+    # Inspect formula expressions, not the printed list: row labels may contain
+    # LaTeX escapes such as \%, which cannot be parsed as R code.
+    formulas <- unlist(summaries, recursive = FALSE)
+    uses_data_pronoun <- vapply(formulas, function(f) {
+      any(grepl(".data$", deparse(f), fixed = TRUE))
+    }, logical(1L))
+    if (any(uses_data_pronoun)) {
       warning("Use of the data pronoun is no longer required/encouraged.  The ability to use it has been deprecated.  See the documentation for summary_table, qsummary, and the vignettes for more detail.  The use of the data pronoun will be supported in version 0.5.0 of qwraps2 with this warning.")
     }
   }

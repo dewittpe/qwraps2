@@ -1,6 +1,9 @@
 # qwraps2 0.6.3.9000
 
 ## Bug Fixes
+
+* Preserve LaTeX escapes such as `\\%` in `summary_table()` row labels by
+  avoiding reparsing of the summary definitions (#113).
 * Load newer knitr numbered `.rds` chunk caches with `lazyload_cache_dir()`
   and `lazyload_cache_labels()`, while retaining `.rdx`/`.rdb` support (#119).
 

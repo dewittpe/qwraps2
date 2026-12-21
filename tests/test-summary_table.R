@@ -23,6 +23,31 @@ stopifnot(identical(names(qs_quoted$x), c("A's", 'B "quoted"', "plain")))
 st_quoted <- summary_table(data.frame(x = c("A's", 'B "quoted"', "plain")))
 stopifnot(inherits(st_quoted, "qwraps2_summary_table"))
 
+# A LaTeX escape in a row label must not be reparsed as R code (#113).
+escaped_label <- "Pos. (\\%)"
+escaped_summaries <- list(Groups = setNames(
+  list(~ n_perc(pos == "pos.")), escaped_label
+))
+escaped_table <- summary_table(
+  data.frame(pos = c("pos.", "neg.")),
+  summaries = escaped_summaries,
+  qable_args = list(markup = "latex")
+)
+stopifnot(inherits(escaped_table, "qwraps2_summary_table"),
+          identical(unname(escaped_table[2, 1]), paste("~~", escaped_label)),
+          any(grepl(escaped_label, capture.output(print(escaped_table)),
+                    fixed = TRUE)))
+
+# Detect the deprecated syntax before evaluating the formula. No .data binding
+# is needed because this test checks the warning, not formula evaluation.
+pronoun_summaries <- list(Groups = list(Mean = ~ mean(.data$x)))
+pronoun_warning <- tryCatch(
+  summary_table(data.frame(x = 1:2), summaries = pronoun_summaries),
+  warning = function(w) w
+)
+stopifnot(inherits(pronoun_warning, "warning"),
+          grepl("data pronoun", conditionMessage(pronoun_warning), fixed = TRUE))
+
 if ( requireNamespace("dplyr", quietly = TRUE) ) {
   # expect warnings
   temp <- dplyr::group_by(mtcars, am, vs)
