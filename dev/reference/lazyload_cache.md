@@ -52,9 +52,8 @@ lazyload_cache_labels(
 
 - filter:
 
-  an optional function passed to `lazyLoad`. when called on a character
-  vector of object names returns a logical vector: only objects for
-  which this is true will be loaded.
+  an optional function which, when called on a character vector of
+  object names, returns a logical vector selecting the objects to load.
 
 ## Details
 
@@ -71,6 +70,8 @@ session.
 Use `lazyload_cache_dir` to load a whole directory of cached objects.
 
 Use `lazyload_cache_labels` to load an explicit set of cached chunks.
+Both the older `.rdx`/`.rdb` and newer numbered `.rds` cache formats are
+supported.
 
 ## Examples
 
@@ -112,13 +113,13 @@ kenv <- new.env()
 knitr::knit(input = tmprmd, envir = kenv)
 #> 
 #> 
-#> processing file: /tmp/RtmpYuIv8K/llcache_eg/report1ac21fc6ed96Rmd
+#> processing file: /tmp/RtmpO1Tb8B/llcache_eg/report19d843cf0460Rmd
 #> 1/4               
 #> 2/4 [first-chunk] 
 #> 3/4               
 #> 4/4 [second-chunk]
-#> output file: report1ac21fc6ed96Rmd.txt
-#> [1] "report1ac21fc6ed96Rmd.txt"
+#> output file: report19d843cf0460Rmd.txt
+#> [1] "report19d843cf0460Rmd.txt"
 
 # The objects defined in the .Rmd file are now in kenv
 ls(envir = kenv)
@@ -128,14 +129,14 @@ ls(envir = kenv)
 # view the cache
 list.files(path = tmpdir, recursive = TRUE)
 #> [1] "cache/__packages"                                         
-#> [2] "cache/first-chunk_4e3140196fb03528521fad11269d001c.RData" 
-#> [3] "cache/first-chunk_4e3140196fb03528521fad11269d001c.rdb"   
-#> [4] "cache/first-chunk_4e3140196fb03528521fad11269d001c.rdx"   
-#> [5] "cache/second-chunk_8e4f33e2310468ad8f108c019d707830.RData"
-#> [6] "cache/second-chunk_8e4f33e2310468ad8f108c019d707830.rdb"  
-#> [7] "cache/second-chunk_8e4f33e2310468ad8f108c019d707830.rdx"  
-#> [8] "report1ac21fc6ed96Rmd"                                    
-#> [9] "report1ac21fc6ed96Rmd.txt"                                
+#> [2] "cache/first-chunk_d2e5568aa5be0fe256764515a41cbfe9.RData" 
+#> [3] "cache/first-chunk_d2e5568aa5be0fe256764515a41cbfe9.rdb"   
+#> [4] "cache/first-chunk_d2e5568aa5be0fe256764515a41cbfe9.rdx"   
+#> [5] "cache/second-chunk_f478368fea09870d206f39d97bd79ff0.RData"
+#> [6] "cache/second-chunk_f478368fea09870d206f39d97bd79ff0.rdb"  
+#> [7] "cache/second-chunk_f478368fea09870d206f39d97bd79ff0.rdx"  
+#> [8] "report19d843cf0460Rmd"                                    
+#> [9] "report19d843cf0460Rmd.txt"                                
 
 # create three more environment, and load only the first chunk into the
 # first, and the second chunk into the second, and then load all of the
@@ -147,16 +148,16 @@ env3 <- new.env()
 lazyload_cache_labels(labels = "first-chunk",
                       path = paste0(tmpdir, "/cache"),
                       envir = env1)
-#> Lazyloading /tmp/RtmpYuIv8K/llcache_eg/cache/first-chunk_4e3140196fb03528521fad11269d001c
+#> Lazyloading /tmp/RtmpO1Tb8B/llcache_eg/cache/first-chunk
 
 lazyload_cache_labels(labels = "second-chunk",
                       path = paste0(tmpdir, "/cache"),
                       envir = env2)
-#> Lazyloading /tmp/RtmpYuIv8K/llcache_eg/cache/second-chunk_8e4f33e2310468ad8f108c019d707830
+#> Lazyloading /tmp/RtmpO1Tb8B/llcache_eg/cache/second-chunk
 
 lazyload_cache_dir(path = paste0(tmpdir, "/cache"), envir = env3)
-#> Lazyloading: /tmp/RtmpYuIv8K/llcache_eg/cache/first-chunk
-#> Lazyloading: /tmp/RtmpYuIv8K/llcache_eg/cache/second-chunk
+#> Lazyloading: /tmp/RtmpO1Tb8B/llcache_eg/cache/first-chunk
+#> Lazyloading: /tmp/RtmpO1Tb8B/llcache_eg/cache/second-chunk
 
 # Look at the contents of each of these environments
 ls(envir = kenv)

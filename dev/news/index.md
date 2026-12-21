@@ -1,6 +1,19 @@
 # Changelog
 
-## qwraps2 0.6.2.9000
+## qwraps2 0.6.3.9000
+
+### Bug Fixes
+
+- Load newer knitr numbered `.rds` chunk caches with
+  [`lazyload_cache_dir()`](http://www.peteredewitt.com/qwraps2/dev/reference/lazyload_cache.md)
+  and
+  [`lazyload_cache_labels()`](http://www.peteredewitt.com/qwraps2/dev/reference/lazyload_cache.md),
+  while retaining `.rdx`/`.rdb` support
+  ([\#119](https://github.com/dewittpe/qwraps2/issues/119)).
+
+## qwraps2 0.6.3
+
+CRAN release: 2026-06-18
 
 ### Bug Fixes
 
@@ -26,9 +39,15 @@
   row groups.
 - Correct and clarify vignette text for geometric means, geometric
   variance, and ROC terminology.
-- Replace `qkmplot_bulid_data_frame()` with
+- Add
   [`qkmplot_build_data_frame()`](http://www.peteredewitt.com/qwraps2/dev/reference/qkmplot.md)
-  as the correctly spelled alias for
+  as the correctly spelled helper and retain
+  [`qkmplot_bulid_data_frame()`](http://www.peteredewitt.com/qwraps2/dev/reference/qkmplot_bulid_data_frame.md)
+  as a deprecated wrapper for backward compatibility.
+- Add
+  [`GitHubpkg()`](http://www.peteredewitt.com/qwraps2/dev/reference/Rpkg.md)
+  as an alias for
+  [`Githubpkg()`](http://www.peteredewitt.com/qwraps2/dev/reference/Rpkg.md)
 
 ### Documentation
 
@@ -38,8 +57,14 @@
 - Add a pkgdown reference index and copy edit source documentation,
   including vignette spinners and utility help pages.
 - Remove stale symlink setup instructions from contributor documentation
-  and update the vignette-spinner Makefile template to generate real
+  and update the vignette-spinner `Makefile` template to generate real
   `.Rmd` files.
+- Update and extend URLs and build instructions in `README.md`
+
+### Improvements
+
+- `print.qwraps2_set_diff` gains `verbose` to control when long sets of
+  unique values are printed.
 
 ### Deprecations
 
@@ -47,6 +72,9 @@
   R `qlogis` and `plogis` respectively. When `logit` and `invlogit` were
   originally written they were faster than `qlogis` and `plogis`, that
   is no longer true.
+- [`qkmplot_bulid_data_frame()`](http://www.peteredewitt.com/qwraps2/dev/reference/qkmplot_bulid_data_frame.md)
+  has been deprecated in favor of the correctly spelled
+  [`qkmplot_build_data_frame()`](http://www.peteredewitt.com/qwraps2/dev/reference/qkmplot.md).
 
 ## qwraps2 0.6.2
 

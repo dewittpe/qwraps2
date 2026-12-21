@@ -8,7 +8,7 @@ Build formatted summary tables from data frames.
   [`qsummary()`](http://www.peteredewitt.com/qwraps2/dev/reference/summary_table.md)
   : Data Summary Tables
 - [`qable()`](http://www.peteredewitt.com/qwraps2/dev/reference/qable.md)
-  : Qable: an extended version of knitr::kable
+  : qable: an extended version of knitr::kable
 
 ## Formatting Summary Statistics
 
@@ -41,6 +41,7 @@ names.
 - [`Rpkg()`](http://www.peteredewitt.com/qwraps2/dev/reference/Rpkg.md)
   [`CRANpkg()`](http://www.peteredewitt.com/qwraps2/dev/reference/Rpkg.md)
   [`Githubpkg()`](http://www.peteredewitt.com/qwraps2/dev/reference/Rpkg.md)
+  [`GitHubpkg()`](http://www.peteredewitt.com/qwraps2/dev/reference/Rpkg.md)
   [`Gitlabpkg()`](http://www.peteredewitt.com/qwraps2/dev/reference/Rpkg.md)
   : Formatting Style on URLs for packages on CRAN, Github, and Gitlab.
 - [`backtick()`](http://www.peteredewitt.com/qwraps2/dev/reference/backtick.md)
@@ -96,6 +97,7 @@ ggplot2-based helper plots.
 - [`ll()`](http://www.peteredewitt.com/qwraps2/dev/reference/ll.md) :
   List Object Aliases
 - [`set_diff()`](http://www.peteredewitt.com/qwraps2/dev/reference/set_diff.md)
+  [`print(`*`<qwraps2_set_diff>`*`)`](http://www.peteredewitt.com/qwraps2/dev/reference/set_diff.md)
   : Set Differences
 - [`spin_comments()`](http://www.peteredewitt.com/qwraps2/dev/reference/spin_comments.md)
   : Spin Comment Check
@@ -116,6 +118,8 @@ Retained for backward compatibility.
 - [`logit()`](http://www.peteredewitt.com/qwraps2/dev/reference/logit.md)
   [`invlogit()`](http://www.peteredewitt.com/qwraps2/dev/reference/logit.md)
   : Deprecated logit and invlogit
+- [`qkmplot_bulid_data_frame()`](http://www.peteredewitt.com/qwraps2/dev/reference/qkmplot_bulid_data_frame.md)
+  : Deprecated qkmplot data-frame builder
 - [`qroc_build_data_frame()`](http://www.peteredewitt.com/qwraps2/dev/reference/qroc_build_data_frame.md)
   [`qprc_build_data_frame()`](http://www.peteredewitt.com/qwraps2/dev/reference/qroc_build_data_frame.md)
   : Deprecated qroc and qprc building of data frames:
