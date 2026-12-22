@@ -43,25 +43,27 @@ local({
   stopifnot(identical(ls(filtered), "modern_y"),
             identical(filtered$modern_y, 2))
 
-  # Older caches still use an .rdx index and .rdb database.
-  oldbase <- file.path(cache, paste0("legacy_", strrep("a", 32)))
-  tools:::makeLazyLoadDB(list(legacy_x = 3, legacy_y = 4), oldbase)
+  # This pair came from an actual cached chunk rendered with knitr 1.50.
+  historical_base <- file.path("fixtures", "lazyload",
+                               paste0("historical_", "e8c93f3d331856ba171b57e5f34d3a3e"))
+  stopifnot(all(file.copy(paste0(historical_base, c(".rdx", ".rdb")), cache)))
 
-  legacy <- new.env()
-  lazyload_cache_labels("legacy", path = cache, envir = legacy, verbose = FALSE)
-  stopifnot(identical(legacy$legacy_x, 3),
-            identical(legacy$legacy_y, 4))
+  historical <- new.env()
+  lazyload_cache_labels("historical", path = cache, envir = historical,
+                        verbose = FALSE)
+  stopifnot(identical(historical$historical_x, 5),
+            identical(historical$historical_y, 6))
 
-  legacy_filtered <- new.env()
-  lazyload_cache_labels("legacy", path = cache, envir = legacy_filtered,
-                        verbose = FALSE, filter = function(x) x == "legacy_y")
-  stopifnot(identical(ls(legacy_filtered), "legacy_y"),
-            identical(legacy_filtered$legacy_y, 4))
+  historical_filtered <- new.env()
+  lazyload_cache_labels("historical", path = cache, envir = historical_filtered,
+                        verbose = FALSE, filter = function(x) x == "historical_y")
+  stopifnot(identical(ls(historical_filtered), "historical_y"),
+            identical(historical_filtered$historical_y, 6))
 
   all_cache <- new.env()
   lazyload_cache_dir(path = cache, envir = all_cache, verbose = FALSE)
   stopifnot(identical(all_cache$modern_x, 1),
-            identical(all_cache$legacy_x, 3))
+            identical(all_cache$historical_x, 5))
 })
 
 ################################################################################
