@@ -33,9 +33,9 @@ expected_latex <-
               "$p = 0.043$", "$P = .20$", "$P = .001$", "$P < .001$", "$P = .047$",
               "$P = .03$", "$P < .001$", "$P = .79$", "$P = .05$", "$P = .04$",
               "$P = .200$", "$P = .001$", "$P < .001$", "$P = .047$", "$P = .035$",
-              "$P < .001$", "$P = .787$", "$P = .050$", "$P = .043$"), .Dim = c(9L,
-              6L), .Dimnames = list(NULL, c("raw", "default", "!leading0",
-                                            "3lower", "PediDent", "obgyn")))
+              "$P < .001$", "$P = .787$", "$P = .050$", "$P = .043$"),
+            dim = c(9L, 6L),
+            dimnames = list(NULL, c("raw", "default", "!leading0", "3lower", "PediDent", "obgyn")))
 
 expected_markdown <-
   structure(c("0.2", "0.001", "0.00092", "0.047", "0.034781", "8.72e-05",
