@@ -1,6 +1,26 @@
 # Changelog
 
+## qwraps2 0.6.4
+
+### Bug Fixes
+
+- Preserve LaTeX escapes such as `\\%` in
+  [`summary_table()`](http://www.peteredewitt.com/qwraps2/reference/summary_table.md)
+  row labels by avoiding reparsing of the summary definitions
+  ([\#113](https://github.com/dewittpe/qwraps2/issues/113)).
+- Load newer knitr numbered `.rds` chunk caches with
+  [`lazyload_cache_dir()`](http://www.peteredewitt.com/qwraps2/reference/lazyload_cache.md)
+  and
+  [`lazyload_cache_labels()`](http://www.peteredewitt.com/qwraps2/reference/lazyload_cache.md),
+  while retaining `.rdx`/`.rdb` support
+  ([\#119](https://github.com/dewittpe/qwraps2/issues/119)).
+- Changed the from deprecated special names: `.Dim` to `dim` in
+  `test-frmtp.R`
+  ([\#120](https://github.com/dewittpe/qwraps2/issues/120))
+
 ## qwraps2 0.6.3
+
+CRAN release: 2026-06-18
 
 ### Bug Fixes
 
