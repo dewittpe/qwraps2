@@ -258,7 +258,7 @@ summary_table.data.frame <- function(x, summaries = qsummary(x), by = NULL, qabl
       any(grepl(".data$", deparse(f), fixed = TRUE))
     }, logical(1L))
     if (any(uses_data_pronoun)) {
-      warning("Use of the data pronoun is no longer required/encouraged.  The ability to use it has been deprecated.  See the documentation for summary_table, qsummary, and the vignettes for more detail.  The use of the data pronoun will be supported in version 0.5.0 of qwraps2 with this warning.")
+      warning("The .data pronoun is not supported by summary_table(); use column names directly in summary formulas.")
     }
   }
 

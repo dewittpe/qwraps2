@@ -1,3 +1,19 @@
+# Version 0.6.4
+
+* Fix LaTeX row-label escaping in `summary_table()` (#113).
+* Support knitr's numbered `.rds` caches while retaining `.rdx`/`.rdb`
+  support (#119).
+* Replace deprecated `structure()` argument names in a test, addressing the
+  R-devel NOTE on the CRAN check page (#120).
+
+## Testing Environments
+
+* Local macOS, R 4.6.2: `R CMD check` on the source tarball: Status OK.
+* Local macOS, R 4.6.2: `R CMD check --as-cran` with the CRAN incoming check
+  disabled because repository indexes were unreachable. The remaining checks
+  completed with three local-environment NOTEs: clock verification, an older
+  HTML Tidy, and macOS `xcrun_db` in the temporary directory.
+
 # Version 0.6.3
 
 * Resubmission - additional patches to fix the errors reported on https://cran.r-project.org/web/checks/check_results_qwraps2.html

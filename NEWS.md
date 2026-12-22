@@ -6,8 +6,8 @@
   avoiding reparsing of the summary definitions (#113).
 * Load newer knitr numbered `.rds` chunk caches with `lazyload_cache_dir()`
   and `lazyload_cache_labels()`, while retaining `.rdx`/`.rdb` support (#119).
-* Changed the from deprecated special names: `.Dim` to `dim` in `test-frmtp.R`
-  (#120)
+* Replace deprecated `.Dim` and `.Dimnames` arguments in `test-frmtp.R`
+  (#120).
 
 # qwraps2 0.6.3
 
