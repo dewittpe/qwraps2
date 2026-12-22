@@ -113,13 +113,13 @@ kenv <- new.env()
 knitr::knit(input = tmprmd, envir = kenv)
 #> 
 #> 
-#> processing file: /tmp/Rtmp9uOO4f/llcache_eg/report1b2844d9e9a9Rmd
+#> processing file: /tmp/Rtmpo9Ipas/llcache_eg/report18435325997cRmd
 #> 1/4               
 #> 2/4 [first-chunk] 
 #> 3/4               
 #> 4/4 [second-chunk]
-#> output file: report1b2844d9e9a9Rmd.txt
-#> [1] "report1b2844d9e9a9Rmd.txt"
+#> output file: report18435325997cRmd.txt
+#> [1] "report18435325997cRmd.txt"
 
 # The objects defined in the .Rmd file are now in kenv
 ls(envir = kenv)
@@ -135,8 +135,8 @@ list.files(path = tmpdir, recursive = TRUE)
 #> [5] "cache/second-chunk_f478368fea09870d206f39d97bd79ff0.RData"
 #> [6] "cache/second-chunk_f478368fea09870d206f39d97bd79ff0.rdb"  
 #> [7] "cache/second-chunk_f478368fea09870d206f39d97bd79ff0.rdx"  
-#> [8] "report1b2844d9e9a9Rmd"                                    
-#> [9] "report1b2844d9e9a9Rmd.txt"                                
+#> [8] "report18435325997cRmd"                                    
+#> [9] "report18435325997cRmd.txt"                                
 
 # create three more environment, and load only the first chunk into the
 # first, and the second chunk into the second, and then load all of the
@@ -148,16 +148,16 @@ env3 <- new.env()
 lazyload_cache_labels(labels = "first-chunk",
                       path = paste0(tmpdir, "/cache"),
                       envir = env1)
-#> Lazyloading /tmp/Rtmp9uOO4f/llcache_eg/cache/first-chunk
+#> Lazyloading /tmp/Rtmpo9Ipas/llcache_eg/cache/first-chunk
 
 lazyload_cache_labels(labels = "second-chunk",
                       path = paste0(tmpdir, "/cache"),
                       envir = env2)
-#> Lazyloading /tmp/Rtmp9uOO4f/llcache_eg/cache/second-chunk
+#> Lazyloading /tmp/Rtmpo9Ipas/llcache_eg/cache/second-chunk
 
 lazyload_cache_dir(path = paste0(tmpdir, "/cache"), envir = env3)
-#> Lazyloading: /tmp/Rtmp9uOO4f/llcache_eg/cache/first-chunk
-#> Lazyloading: /tmp/Rtmp9uOO4f/llcache_eg/cache/second-chunk
+#> Lazyloading: /tmp/Rtmpo9Ipas/llcache_eg/cache/first-chunk
+#> Lazyloading: /tmp/Rtmpo9Ipas/llcache_eg/cache/second-chunk
 
 # Look at the contents of each of these environments
 ls(envir = kenv)

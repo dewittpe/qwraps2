@@ -104,17 +104,17 @@ test1
 # printed.  You can view the details of the checks as follows:
 attr(test1, "checks")
 #>                                                                path
-#> QWRAPS2_EXAMPLE_11b28c33dcfa.txt   QWRAPS2_EXAMPLE_11b28c33dcfa.txt
-#> QWRAPS2_EXAMPLE_21b281af90e5c.txt QWRAPS2_EXAMPLE_21b281af90e5c.txt
+#> QWRAPS2_EXAMPLE_1184321ee112e.txt QWRAPS2_EXAMPLE_1184321ee112e.txt
+#> QWRAPS2_EXAMPLE_218436fccaad5.txt QWRAPS2_EXAMPLE_218436fccaad5.txt
 #>                                   absolute_path accessible case_match
-#> QWRAPS2_EXAMPLE_11b28c33dcfa.txt          FALSE       TRUE       TRUE
-#> QWRAPS2_EXAMPLE_21b281af90e5c.txt         FALSE       TRUE       TRUE
+#> QWRAPS2_EXAMPLE_1184321ee112e.txt         FALSE       TRUE       TRUE
+#> QWRAPS2_EXAMPLE_218436fccaad5.txt         FALSE       TRUE       TRUE
 #>                                                     current_md5sum
-#> QWRAPS2_EXAMPLE_11b28c33dcfa.txt  7a3409e17f9de067740e64448a86e708
-#> QWRAPS2_EXAMPLE_21b281af90e5c.txt 798e52b92e0ae0e60f3f3db1273235d0
+#> QWRAPS2_EXAMPLE_1184321ee112e.txt 7a3409e17f9de067740e64448a86e708
+#> QWRAPS2_EXAMPLE_218436fccaad5.txt 798e52b92e0ae0e60f3f3db1273235d0
 #>                                   expected_md5sum md5check
-#> QWRAPS2_EXAMPLE_11b28c33dcfa.txt             <NA>       NA
-#> QWRAPS2_EXAMPLE_21b281af90e5c.txt            <NA>       NA
+#> QWRAPS2_EXAMPLE_1184321ee112e.txt            <NA>       NA
+#> QWRAPS2_EXAMPLE_218436fccaad5.txt            <NA>       NA
 
 # access to absolute_example_file will generate a warning about
 # absolute_paths by default
@@ -132,18 +132,18 @@ test_case_match <-
 test_case_match
 #> [1] FALSE
 #> attr(,"checks")
-#>                                                              path absolute_path
-#> QWRAPS2_EXAMPLE_11b28c33dcfa.txt QWRAPS2_EXAMPLE_11b28c33dcfa.txt         FALSE
-#> qwraps2_example_11b28c33dcfa.txt qwraps2_example_11b28c33dcfa.txt         FALSE
-#>                                  accessible case_match
-#> QWRAPS2_EXAMPLE_11b28c33dcfa.txt       TRUE       TRUE
-#> qwraps2_example_11b28c33dcfa.txt      FALSE      FALSE
-#>                                                    current_md5sum
-#> QWRAPS2_EXAMPLE_11b28c33dcfa.txt 7a3409e17f9de067740e64448a86e708
-#> qwraps2_example_11b28c33dcfa.txt                             <NA>
-#>                                  expected_md5sum md5check
-#> QWRAPS2_EXAMPLE_11b28c33dcfa.txt            <NA>       NA
-#> qwraps2_example_11b28c33dcfa.txt            <NA>       NA
+#>                                                                path
+#> QWRAPS2_EXAMPLE_1184321ee112e.txt QWRAPS2_EXAMPLE_1184321ee112e.txt
+#> qwraps2_example_1184321ee112e.txt qwraps2_example_1184321ee112e.txt
+#>                                   absolute_path accessible case_match
+#> QWRAPS2_EXAMPLE_1184321ee112e.txt         FALSE       TRUE       TRUE
+#> qwraps2_example_1184321ee112e.txt         FALSE      FALSE      FALSE
+#>                                                     current_md5sum
+#> QWRAPS2_EXAMPLE_1184321ee112e.txt 7a3409e17f9de067740e64448a86e708
+#> qwraps2_example_1184321ee112e.txt                             <NA>
+#>                                   expected_md5sum md5check
+#> QWRAPS2_EXAMPLE_1184321ee112e.txt            <NA>       NA
+#> qwraps2_example_1184321ee112e.txt            <NA>       NA
 
 # If one or more files is not accessible then return is FALSE and the metadata
 # is printed by default.
@@ -156,20 +156,20 @@ test_non_existent_file
 #> attr(,"checks")
 #>                                                                path
 #> UNLIKELYFILENAME                                   UNLIKELYFILENAME
-#> QWRAPS2_EXAMPLE_11b28c33dcfa.txt   QWRAPS2_EXAMPLE_11b28c33dcfa.txt
-#> QWRAPS2_EXAMPLE_21b281af90e5c.txt QWRAPS2_EXAMPLE_21b281af90e5c.txt
+#> QWRAPS2_EXAMPLE_1184321ee112e.txt QWRAPS2_EXAMPLE_1184321ee112e.txt
+#> QWRAPS2_EXAMPLE_218436fccaad5.txt QWRAPS2_EXAMPLE_218436fccaad5.txt
 #>                                   absolute_path accessible case_match
 #> UNLIKELYFILENAME                          FALSE      FALSE      FALSE
-#> QWRAPS2_EXAMPLE_11b28c33dcfa.txt          FALSE       TRUE       TRUE
-#> QWRAPS2_EXAMPLE_21b281af90e5c.txt         FALSE       TRUE       TRUE
+#> QWRAPS2_EXAMPLE_1184321ee112e.txt         FALSE       TRUE       TRUE
+#> QWRAPS2_EXAMPLE_218436fccaad5.txt         FALSE       TRUE       TRUE
 #>                                                     current_md5sum
 #> UNLIKELYFILENAME                                              <NA>
-#> QWRAPS2_EXAMPLE_11b28c33dcfa.txt  7a3409e17f9de067740e64448a86e708
-#> QWRAPS2_EXAMPLE_21b281af90e5c.txt 798e52b92e0ae0e60f3f3db1273235d0
+#> QWRAPS2_EXAMPLE_1184321ee112e.txt 7a3409e17f9de067740e64448a86e708
+#> QWRAPS2_EXAMPLE_218436fccaad5.txt 798e52b92e0ae0e60f3f3db1273235d0
 #>                                   expected_md5sum md5check
 #> UNLIKELYFILENAME                             <NA>       NA
-#> QWRAPS2_EXAMPLE_11b28c33dcfa.txt             <NA>       NA
-#> QWRAPS2_EXAMPLE_21b281af90e5c.txt            <NA>       NA
+#> QWRAPS2_EXAMPLE_1184321ee112e.txt            <NA>       NA
+#> QWRAPS2_EXAMPLE_218436fccaad5.txt            <NA>       NA
 
 # Or have an error thrown:
 if (FALSE) { # \dontrun{

@@ -14,9 +14,8 @@
   [`lazyload_cache_labels()`](http://www.peteredewitt.com/qwraps2/reference/lazyload_cache.md),
   while retaining `.rdx`/`.rdb` support
   ([\#119](https://github.com/dewittpe/qwraps2/issues/119)).
-- Changed the from deprecated special names: `.Dim` to `dim` in
-  `test-frmtp.R`
-  ([\#120](https://github.com/dewittpe/qwraps2/issues/120))
+- Replace deprecated `.Dim` and `.Dimnames` arguments in `test-frmtp.R`
+  ([\#120](https://github.com/dewittpe/qwraps2/issues/120)).
 
 ## qwraps2 0.6.3
 
